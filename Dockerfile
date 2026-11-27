@@ -1,20 +1,22 @@
-# Image de base officielle sur Docker Hub avec Python 3.7
-FROM python:3.7-bullseye
+# Image de base
+FROM python:3.10-slim
 
-# Évite la création de fichiers .pyc et force l'affichage des logs en temps réel
-ENV PYTHONDONTWRITEBYTECODE=1
-ENV PYTHONUNBUFFERED=1
-
-# Définition du répertoire de travail dans le conteneur
+# Répertoire de travail
 WORKDIR /workspace
 
-# Copie et installation des bibliothèques Python
-COPY requirements.txt /tmp/requirements.txt
-RUN pip install --no-cache-dir --upgrade pip && \
-    pip install --no-cache-dir -r /tmp/requirements.txt
+# Copier les dépendances
+COPY requirements.txt .
 
-# Exposition du port par défaut de Jupyter Notebook
-EXPOSE 8888
+# Installer les bibliothèques
+RUN pip install --no-cache-dir -r requirements.txt
 
-# Commande par défaut : lancer Jupyter Notebook accessible depuis l'hôte
-CMD ["jupyter", "notebook", "--ip=0.0.0.0", "--port=8888", "--no-browser", "--allow-root", "--NotebookApp.token=''"]
+# Corriger le problème de pile exécutable de PyTorch
+RUN pip install --no-cache-dir patchelf && \
+    patchelf --clear-execstack \
+    /usr/local/lib/python3.10/site-packages/torch/lib/libtorch_cpu.so
+
+# Copier le code source
+COPY src/ .
+
+# Commande par défaut
+CMD ["python", "main.py"]

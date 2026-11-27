@@ -1,14 +1,17 @@
 services:
-  ai4industry-dev:
+  dev:
     build:
       context: .
-      dockerfile: Dockerfile
-    image: ai4industry-env:latest
-    container_name: ai4industry_container
-    ports:
-      - "8888:8888"
+
+    image: ai4industry-dev:1.0
+    container_name: ai4industry-dev
+
+    working_dir: /workspace
+
     volumes:
       - ./src:/workspace
-    working_dir: /workspace
-    stdin_open: true
-    tty: true
+
+    ports:
+      - "127.0.0.1:8888:8888"
+
+    command: sleep infinity
