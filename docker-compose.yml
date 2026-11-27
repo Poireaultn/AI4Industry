@@ -1,14 +1,15 @@
 services:
-  ai4industry-dev:
+  dev:
     build:
       context: .
-      dockerfile: Dockerfile
-    image: ai4industry-env:latest
-    container_name: ai4industry_container
+      args:
+        UID: ${UID:-1000}
+        GID: ${GID:-1000}
+    image: devstack-ai4industry:latest
+    container_name: devstack
     ports:
-      - "8888:8888"
+      - "127.0.0.1:${JUPYTER_PORT:-8888}:8888"
     volumes:
-      - ./src:/workspace
-    working_dir: /workspace
-    stdin_open: true
-    tty: true
+      - ./code:/workspace
+    environment:
+      JUPYTER_TOKEN: ai4industry

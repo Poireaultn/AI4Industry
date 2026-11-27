@@ -1,20 +1,19 @@
-# Image de base officielle sur Docker Hub avec Python 3.7
-FROM python:3.7-bullseye
+# Environnement de test et de production AI4Industry (Python 3.7)
+FROM python:3.7-slim
 
-# Évite la création de fichiers .pyc et force l'affichage des logs en temps réel
-ENV PYTHONDONTWRITEBYTECODE=1
-ENV PYTHONUNBUFFERED=1
+RUN apt-get update && apt-get install -y --no-install-recommends git \
+    && rm -rf /var/lib/apt/lists/*
 
-# Définition du répertoire de travail dans le conteneur
-WORKDIR /workspace
+# Utilisateur non-root avec le meme UID que sur l'hote (fichiers du volume a mon nom)
+ARG UID=1000
+ARG GID=1000
+RUN groupadd -g ${GID} dev && useradd -m -u ${UID} -g ${GID} -s /bin/bash dev
 
-# Copie et installation des bibliothèques Python
 COPY requirements.txt /tmp/requirements.txt
-RUN pip install --no-cache-dir --upgrade pip && \
-    pip install --no-cache-dir -r /tmp/requirements.txt
+RUN pip install --no-cache-dir --extra-index-url https://download.pytorch.org/whl/cpu \
+        -r /tmp/requirements.txt
 
-# Exposition du port par défaut de Jupyter Notebook
+USER dev
+WORKDIR /workspace
 EXPOSE 8888
-
-# Commande par défaut : lancer Jupyter Notebook accessible depuis l'hôte
-CMD ["jupyter", "notebook", "--ip=0.0.0.0", "--port=8888", "--no-browser", "--allow-root", "--NotebookApp.token=''"]
+CMD ["jupyter", "notebook", "--ip=0.0.0.0", "--port=8888", "--no-browser"]
