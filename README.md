@@ -1,5 +1,9 @@
 # Stack de Développement Docker – AI4Industry'27
 
+## TP Microservices sur la branche alexis
+
+Le [guide du TP complet](tp-microservices/README.md) couvre WordPress/MySQL, la pile IA et Docker Model Runner. Les résultats mesurés dans ce dossier proviennent de **Python 3.11.18, PyTorch 2.8.0 et TensorFlow 2.20.0 sur CPU (Linux ARM64)**. Le [compte rendu de groupe](TP_Commandes.pdf) décrit la variante de l’exercice 3 sous **Python 3.7, PyTorch 1.12 et TensorFlow 2.11**. Les commandes ci-dessous concernent la pile à la racine du dépôt.
+
 ## Présentation
 Ce dépôt contient l'environnement de développement, de test et de production conteneurisé avec Docker et Docker Compose, préparé pour l'événement **AI4Industry'27** (18–22 janvier 2027).
 

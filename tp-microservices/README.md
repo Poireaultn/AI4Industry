@@ -161,7 +161,7 @@ python3 scripts/lab_url.py
 
 Le `.env` réel est ignoré, et `setup.py` génère des identifiants différents chez chaque utilisateur. `.env.example` contient uniquement des valeurs de démonstration locales. Changer un mot de passe dans `.env` ne modifie pas celui d'une base déjà initialisée : conserver sa configuration ou modifier les utilisateurs SQL.
 
-La procédure a été vérifiée depuis un clone distant propre, avec de nouveaux identifiants et une pile temporaire sur le port 8890. Jupyter a répondu, le code embarqué dans le clone a été exécuté et les entraînements ont atteint les mêmes résultats. La preuve est dans `reports/reproduction.json`. Le test a ensuite retiré ses conteneurs temporaires.
+La pile IA a été vérifiée depuis un clone propre du dépôt initial `Alexkode/tp-microservices-docker`, avant son transfert dans le dépôt de groupe, avec de nouveaux identifiants et une pile temporaire sur le port 8890. Jupyter a répondu, le code embarqué dans le clone a été exécuté et les entraînements ont atteint les mêmes résultats. La preuve est dans `reports/reproduction.json`. Le test a ensuite retiré ses conteneurs temporaires.
 
 ## Documentation
 
