@@ -149,10 +149,10 @@ Ces commandes conservent les volumes. L'option `down -v` détruirait les donnée
 
 ## Remise et reproduction
 
-Dépôt de groupe : https://github.com/Poireaultn/AI4Industry/tree/alexis/tp-microservices
+Dépôt de groupe : https://github.com/Poireaultn/AI4Industry/tree/codex/tp-microservices-complet/tp-microservices
 
 ```bash
-git clone --branch alexis https://github.com/Poireaultn/AI4Industry.git
+git clone --branch codex/tp-microservices-complet https://github.com/Poireaultn/AI4Industry.git
 cd AI4Industry/tp-microservices
 python3 scripts/setup.py
 docker compose up -d --build --wait
