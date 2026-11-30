@@ -1,0 +1,13 @@
+name: ai4industry-exo3-production
+
+services:
+  trainer:
+    image: ai4industry-exo3:local
+    init: true
+    # Same image and dependencies; no host folder, no Jupyter service.
+    command: ["python", "train.py", "--output", "/artifacts"]
+    volumes:
+      - artifacts:/artifacts
+
+volumes:
+  artifacts:

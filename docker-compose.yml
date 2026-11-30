@@ -1,14 +1,22 @@
+name: ai4industry-exo3
+
 services:
-  ai4industry-dev:
+  ai-lab:
     build:
       context: .
-      dockerfile: Dockerfile
-    image: ai4industry-env:latest
-    container_name: ai4industry_container
+      dockerfile: ai/Dockerfile
+    image: ai4industry-exo3:local
+    init: true
+    restart: unless-stopped
+    environment:
+      JUPYTER_TOKEN: ${JUPYTER_TOKEN:-ai4industry-exo3-local}
     ports:
-      - "8888:8888"
+      - "127.0.0.1:${JUPYTER_PORT:-8891}:8888"
     volumes:
-      - ./src:/workspace
-    working_dir: /workspace
-    stdin_open: true
-    tty: true
+      - ./workspace:/workspace
+    healthcheck:
+      test: ["CMD", "python", "-c", "import json, urllib.request; assert json.load(urllib.request.urlopen('http://127.0.0.1:8888/api', timeout=3))['version']"]
+      interval: 10s
+      timeout: 5s
+      start_period: 30s
+      retries: 30
