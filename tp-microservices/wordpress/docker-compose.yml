@@ -1,0 +1,43 @@
+name: tp-ms-wordpress
+
+services:
+  mysql:
+    platform: linux/amd64
+    build: ./mysql
+    image: tp-ms-mysql:5.7
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-local-root-demo}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-wordpress}
+      MYSQL_USER: ${MYSQL_USER:-wordpress}
+      MYSQL_PASSWORD: ${WORDPRESS_DB_PASSWORD:-local-wordpress-demo}
+    volumes:
+      - mysql-data:/var/lib/mysql
+    networks:
+      - backend
+
+  wordpress:
+    build: ./wordpress
+    image: tp-ms-wordpress:6.8.3
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      WORDPRESS_DB_HOST: mysql:3306
+      WORDPRESS_DB_NAME: ${MYSQL_DATABASE:-wordpress}
+      WORDPRESS_DB_USER: ${MYSQL_USER:-wordpress}
+      WORDPRESS_DB_PASSWORD: ${WORDPRESS_DB_PASSWORD:-local-wordpress-demo}
+    ports:
+      - "127.0.0.1:${WORDPRESS_PORT:-8083}:80"
+    volumes:
+      - wordpress-data:/var/www/html
+    networks:
+      - backend
+
+networks:
+  backend:
+
+volumes:
+  mysql-data:
+  wordpress-data:

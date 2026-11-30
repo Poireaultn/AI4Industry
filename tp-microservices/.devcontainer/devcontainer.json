@@ -1,0 +1,13 @@
+{
+  "name": "AI4Industry - Docker",
+  "dockerComposeFile": "../docker-compose.yml",
+  "service": "ai-lab",
+  "workspaceFolder": "/workspace",
+  "shutdownAction": "none",
+  "customizations": {
+    "vscode": {
+      "extensions": ["ms-python.python", "ms-toolsai.jupyter", "ms-python.debugpy"],
+      "settings": {"python.defaultInterpreterPath": "/usr/local/bin/python"}
+    }
+  }
+}
