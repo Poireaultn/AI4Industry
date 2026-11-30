@@ -7,7 +7,7 @@ Cette branche contient la pile IA conteneurisée de l’exercice 3. Elle utilise
 Installez Docker avec Compose et utilisez Python 3 sur l’hôte pour générer les identifiants locaux.
 
 ```bash
-git clone --branch codex/ai4industry-exercice-3 https://github.com/Poireaultn/AI4Industry.git
+git clone --branch alexis https://github.com/Poireaultn/AI4Industry.git
 cd AI4Industry
 python3 scripts/setup.py
 docker compose up -d --build --wait
