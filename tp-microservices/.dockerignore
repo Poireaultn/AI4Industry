@@ -1,0 +1,13 @@
+.git
+.env
+**/__pycache__
+**/.ipynb_checkpoints
+workspace/artifacts
+workspace/*.ipynb
+workspace/.vscode
+evidence
+*.tar
+reports
+output
+scripts
+.devcontainer

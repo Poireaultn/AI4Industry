@@ -1,0 +1,16 @@
+{
+  "python": "3.11.18",
+  "architecture": "aarch64",
+  "versions": {
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.7.2",
+    "torch": "2.8.0+cpu",
+    "tensorflow": "2.20.0"
+  },
+  "iris_test_accuracy": 0.9210526315789473,
+  "iris_test_samples": 38,
+  "torch_prediction_x2": 7.999996185302734,
+  "tensorflow_prediction_x2": 7.999996185302734,
+  "expected_prediction_x2": 8.0
+}

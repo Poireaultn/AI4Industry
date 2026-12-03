@@ -1,0 +1,31 @@
+{
+  "checked_at_utc": "2026-11-29T17:36:13.292686+00:00",
+  "remote": "https://github.com/Alexkode/tp-microservices-docker",
+  "source_commit": "a5135406955474549d35c050250f96c353d32fb6",
+  "fresh_clone": true,
+  "env_absent_from_repository": true,
+  "fresh_credentials_generated": true,
+  "isolated_project": "tp-ms-reproduction",
+  "port": 8890,
+  "api_status": 200,
+  "jupyter_server": "2.21.1",
+  "authenticated_train_source": true,
+  "training_metrics": {
+    "python": "3.11.18",
+    "architecture": "aarch64",
+    "versions": {
+      "numpy": "2.2.6",
+      "pandas": "2.3.3",
+      "scikit-learn": "1.7.2",
+      "torch": "2.8.0+cpu",
+      "tensorflow": "2.20.0"
+    },
+    "iris_test_accuracy": 0.9210526315789473,
+    "iris_test_samples": 38,
+    "torch_prediction_x2": 7.999996185302734,
+    "tensorflow_prediction_x2": 7.999996185302734,
+    "expected_prediction_x2": 8.0
+  },
+  "status": "passed",
+  "test_containers_removed": true
+}

@@ -1,0 +1,22 @@
+name: tp-ms-ai
+
+services:
+  ai-lab:
+    build:
+      context: .
+      dockerfile: ai/Dockerfile
+    image: tp-ms-ai:local
+    init: true
+    restart: unless-stopped
+    environment:
+      JUPYTER_TOKEN: ${JUPYTER_TOKEN:-tp-microservices-local}
+    ports:
+      - "127.0.0.1:${JUPYTER_PORT:-8889}:8888"
+    volumes:
+      - ./workspace:/workspace
+    healthcheck:
+      test: ["CMD", "python", "-c", "import json, urllib.request; assert json.load(urllib.request.urlopen('http://127.0.0.1:8888/api', timeout=3))['version']"]
+      interval: 10s
+      timeout: 5s
+      start_period: 30s
+      retries: 30

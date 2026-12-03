@@ -1,0 +1,11 @@
+Client:
+ Version:    v1.2.9
+ OS/Arch:    darwin/arm64
+
+Server:
+ Version:    v1.2.9
+ Engine:     Docker Desktop
+
+Prompt: Explain in one sentence what a Docker container is.
+
+A Docker container is a self-contained, lightweight environment that packages an application along with its dependencies into a single unit of software, allowing for efficient deployment and sharing of applications across a network.

@@ -1,0 +1,13 @@
+name: tp-ms-ai-production
+
+services:
+  trainer:
+    image: tp-ms-ai:local
+    init: true
+    # Same image and dependencies; no host folder, no Jupyter service.
+    command: ["python", "train.py", "--output", "/artifacts"]
+    volumes:
+      - artifacts:/artifacts
+
+volumes:
+  artifacts:
